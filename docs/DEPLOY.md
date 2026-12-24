@@ -44,16 +44,4 @@ Canonical GitHub remote for Devpost:
 https://github.com/StanchPillow55/campus-route-planner
 ```
 
-If this Cloud Agent workspace could not push (no GitHub credentials), run on your machine after Origin clone:
-
-```bash
-origin repo clone bradley-haraguchi/campus-route-planner
-cd campus-route-planner
-git remote add github https://github.com/StanchPillow55/campus-route-planner.git
-# or: git remote set-url --add --push origin https://github.com/StanchPillow55/campus-route-planner.git
-git push -u github main
-```
-
-Then set the GitHub repo to **Public**, confirm MIT `LICENSE` in About, and open the URL in an incognito window.
-
-This workspace may also track Origin separately (`origin` remote). Keep both if you want Cloud Agent + GitHub.
+Set the GitHub repo to **Public**, confirm MIT `LICENSE` in About, and open the URL in an incognito window.

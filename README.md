@@ -22,7 +22,7 @@ Routes stay **proposed** until the human clicks **Approve plan**.
 ## Quick start
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -31,6 +31,8 @@ Open [http://127.0.0.1:43123](http://127.0.0.1:43123).
 ```bash
 npm run build
 npm run preview
+npm run lint
+npm test         # needs Node 22.18 or newer
 ```
 
 - Deploy: [`docs/DEPLOY.md`](./docs/DEPLOY.md)  
@@ -40,7 +42,7 @@ npm run preview
 
 ## Judge testing (2 minutes)
 
-1. Open the **live HTTPS URL** (or local dev server).
+1. Start the local dev server. There is no hosted copy recorded in this repo; see [`docs/DEPLOY.md`](./docs/DEPLOY.md) to make one.
 2. Defaults should be Student Union → Engineering, **45 minutes**, needs: Coffee + Printing + Quiet study.
 3. Prefer Chrome with WebMCP enabled (`chrome://flags/#enable-webmcp-testing`) or ChatGPT’s in-app browser.
 4. **With WebMCP:** paste the demo prompt below and let the agent call the four tools.
@@ -68,6 +70,14 @@ Client-side, deterministic logic (no maps API):
 2. For each selected need, pick the unused place that minimizes detour + a light task-time penalty.
 3. Order errands with nearest-neighbor toward the destination.
 4. Estimate walking time via Haversine distance at ~80 m/min plus per-stop task minutes.
+
+### Limits
+
+- Ten sample places with approximate coordinates. Walking times are straight-line estimates, not real paths.
+- The order of stops is a quick greedy choice, not a proven fastest route.
+- The Google link includes every stop. The Apple link goes from start to destination only.
+- Changing the trip discards the current plan, so an approved plan always matches the form.
+- The tests call the tools the way a browser would, through a stand-in for `document.modelContext`. They do not run a real WebMCP browser.
 
 ## Project layout
 

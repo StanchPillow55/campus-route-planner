@@ -149,13 +149,7 @@ Built from scratch during the submission period as a focused WebMCP campus plann
 ```
 
 ### Live URL judges can access
-**Prefer a durable Vercel URL** (`docs/DEPLOY.md`). Ephemeral tunnel for smoke tests while this Cloud Agent is running:
-
-```
-https://f86e0d4d315702.lhr.life
-```
-
-Do **not** submit only the tunnel if the agent VM may sleep — deploy to Vercel and paste that production HTTPS URL. Must work in ChatGPT’s in-app browser or Chrome with WebMCP enabled.
+Deploy to Vercel first (`docs/DEPLOY.md`) and paste that URL. The tunnel address used during development is gone.
 
 ### Testing instructions (judges only)
 ```
