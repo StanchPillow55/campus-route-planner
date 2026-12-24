@@ -146,7 +146,7 @@ export function searchPlaces(options: {
   limit?: number
 }): CampusPlace[] {
   const query = options.query?.trim().toLowerCase() ?? ''
-  const limit = options.limit ?? 10
+  const limit = Math.max(1, Math.min(12, Math.round(options.limit ?? 10)))
   let categoryFilter: PlaceCategory | undefined
 
   if (options.category && options.category !== 'any') {

@@ -39,11 +39,8 @@ interface TripState {
   }
 }
 
-function invalidateIfApproved(
-  status: RouteStatus,
-): RouteStatus {
-  return status === 'approved' ? 'idle' : status
-}
+/** A plan only matches the trip it was drafted for, so changing the trip drops it. */
+const noRoute = { route: null, status: 'idle' } as const
 
 export const useTripStore = create<TripState>((set, get) => ({
   constraints: {
@@ -64,15 +61,13 @@ export const useTripStore = create<TripState>((set, get) => ({
   setStartId: (id) =>
     set((state) => ({
       constraints: { ...state.constraints, startId: id },
-      status: invalidateIfApproved(state.status),
-      route: state.status === 'approved' ? null : state.route,
+      ...noRoute,
     })),
 
   setDestinationId: (id) =>
     set((state) => ({
       constraints: { ...state.constraints, destinationId: id },
-      status: invalidateIfApproved(state.status),
-      route: state.status === 'approved' ? null : state.route,
+      ...noRoute,
     })),
 
   setAvailableMinutes: (minutes) =>
@@ -81,8 +76,7 @@ export const useTripStore = create<TripState>((set, get) => ({
         ...state.constraints,
         availableMinutes: Math.max(5, Math.min(180, Math.round(minutes))),
       },
-      status: invalidateIfApproved(state.status),
-      route: state.status === 'approved' ? null : state.route,
+      ...noRoute,
     })),
 
   toggleNeed: (need) =>
@@ -93,23 +87,20 @@ export const useTripStore = create<TripState>((set, get) => ({
         : [...state.constraints.needs, need]
       return {
         constraints: { ...state.constraints, needs },
-        status: invalidateIfApproved(state.status),
-        route: state.status === 'approved' ? null : state.route,
+        ...noRoute,
       }
     }),
 
   setNeeds: (needs) =>
     set((state) => ({
       constraints: { ...state.constraints, needs },
-      status: invalidateIfApproved(state.status),
-      route: state.status === 'approved' ? null : state.route,
+      ...noRoute,
     })),
 
   setConstraints: (partial) =>
     set((state) => ({
       constraints: { ...state.constraints, ...partial },
-      status: invalidateIfApproved(state.status),
-      route: state.status === 'approved' ? null : state.route,
+      ...noRoute,
     })),
 
   draftRoute: (overrides) => {

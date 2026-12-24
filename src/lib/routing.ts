@@ -84,6 +84,7 @@ export function draftCampusRoute(constraints: TripConstraints): DraftedRoute {
   }
 
   const selectedErrands: CampusPlace[] = []
+  const unmet: Need[] = []
   const usedIds = new Set<string>([start.id, destination.id])
 
   for (const need of constraints.needs) {
@@ -93,6 +94,7 @@ export function draftCampusRoute(constraints: TripConstraints): DraftedRoute {
     )
 
     if (candidates.length === 0) {
+      unmet.push(need)
       continue
     }
 
@@ -160,9 +162,13 @@ export function draftCampusRoute(constraints: TripConstraints): DraftedRoute {
     constraints.needs.length > 0
       ? constraints.needs.join(', ')
       : 'no errands'
-  const rationale = fitsInTime
+  const summary = fitsInTime
     ? `Ordered ${orderedErrands.length} stop(s) for ${needList} using lowest-detour selection, then nearest-neighbor sequencing toward ${destination.name}.`
     : `Best feasible sequence still totals ${totalMinutes} min versus ${constraints.availableMinutes} min available — drop a need or allow more time.`
+
+  const rationale = unmet.length
+    ? `${summary} No other place offers: ${unmet.join(', ')}.`
+    : summary
 
   const maps = buildMapsUrls(stops)
 
