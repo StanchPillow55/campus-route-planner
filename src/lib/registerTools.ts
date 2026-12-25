@@ -20,7 +20,9 @@ function asNumber(value: unknown): number | undefined {
 
 function asNeedArray(value: unknown): Need[] | undefined {
   if (!Array.isArray(value)) return undefined
-  return value.filter((item): item is Need => NEED_ENUM.includes(item as Need))
+  const unknown = value.filter((item) => !NEED_ENUM.includes(item as Need))
+  if (unknown.length > 0) throw new Error(`Unknown needs: ${unknown.join(', ')}`)
+  return [...new Set(value as Need[])]
 }
 
 function summarize(value: unknown, max = 280): string {
@@ -192,6 +194,9 @@ function buildTools(): ModelContextToolDefinition[] {
             overrides.destinationId = destinationId
           }
           if (availableMinutes !== undefined) {
+            if (availableMinutes < 5 || availableMinutes > 180) {
+              throw new Error('availableMinutes must be between 5 and 180')
+            }
             overrides.availableMinutes = availableMinutes
           }
           if (needs) {

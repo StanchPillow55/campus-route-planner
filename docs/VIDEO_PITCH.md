@@ -1,6 +1,6 @@
 # Video Pitch — Script + Shot List (≈75–90 seconds)
 
-Use this as a teleprompter. Record voiceover over `docs/gallery/pitch-draft.mp4`, or screen-record the live site while reading.
+Use this as a teleprompter. Record voiceover over `docs/gallery/demo-pitch-with-audio.mp4`, or screen-record the live site while reading.
 
 **Upload target:** YouTube (unlisted is fine) → paste URL into Devpost **Video demo link**.
 
@@ -74,7 +74,7 @@ Use this as a teleprompter. Record voiceover over `docs/gallery/pitch-draft.mp4`
 
 | File | Use |
 |------|-----|
-| `docs/gallery/pitch-draft.mp4` | Assembly cut (title + demo + outro) — voiceover this |
+| `docs/gallery/demo-pitch-with-audio.mp4` | Narrated cut (title + demo + outro) |
 | `docs/gallery/demo-simulate-and-approve.mp4` | Raw UI demo without titles |
 | `docs/gallery/*.png` | Devpost image gallery |
 
